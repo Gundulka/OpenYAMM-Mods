@@ -1,0 +1,19 @@
+format: 2
+id: kubla_xeen_characters
+name: KX – Xeen Characters
+version: 1.0.9
+api: '1.1'
+save_schema: 1
+author: Kubla
+description: Seven additional selectable portraits and paperdolls in the Xeen portrait
+  category. Uses the existing racial class selection rules.
+worlds:
+- xeen
+idRanges:
+  characters:
+    begin: 22741
+    end: 22747
+tables:
+- table: character_data
+  append: tables/character_data.yml
+compatible_from: 1.0.0
