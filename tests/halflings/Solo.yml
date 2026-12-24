@@ -21,7 +21,7 @@ steps:
     present_dialogs: true
 - console:
     line: mods
-    expect_contains: 'halflings 1.5.5: on, content mod'
+    expect_contains: 'halflings 1.5.6: on, content mod'
 - lua_event:
     source: SetValue(BaseLevel, 14)
 - assert:

@@ -1,5 +1,5 @@
 -- Bail remains paid if the party leaves before asking Cholzo to join.
-local pay, paid, price = 61252, 142249, 1000
+local pay, paid, price = 61552, 142249, 1000
 RegisterCanShowTopic(pay, function()
     return not evt.HasQuestBit(paid)
 end)

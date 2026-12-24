@@ -1,17 +1,17 @@
-- topic: 61250
+- topic: 61550
   recruit: 22748
   text: Right then. Let's see what we can get away with.
   requires_qbits:
   - 142248
   clear_qbits:
   - 142248
-- topic: 61253
+- topic: 61553
   requires_qbits:
   - 142249
   show: quest_state
   recruit: 22749
   text: A deal's a deal. I'll take the first watch. We can skip the temple on our way out, can't we?
-- topic: 61254
+- topic: 61554
   forbids_qbits:
   - 142250
   - 142252
@@ -20,7 +20,7 @@
   show: quest_state
   text: The roof came down on the night shift. Five miners made it out, each swearing the other four needed me more. I've stopped the bleeding, but they'll need a red Cure Wounds potion apiece. Bring me five and I'll join you. I'll need at least
     one of you at level 15 to lead us through the tunnels.
-- topic: 61256
+- topic: 61556
   requires_qbits:
   - 142250
   - 142251
@@ -36,7 +36,7 @@
   recruit: 22750
   text: Hear that? They're arguing over whose turn it is to buy the ale. This morning they could barely whisper. Let me fetch my mace. I'm coming with you.
   not_ready_text: I need all five red Cure Wounds potions together. Check your packs once more.
-- topic: 61257
+- topic: 61557
   forbids_qbits:
   - 142253
   - 142256
@@ -46,7 +46,7 @@
   show: quest_state
   text: The dwarves enchanted this forge to repeat a smith's last blow. Nobody thought to tell it when to stop. Both my hands are busy, so you'll have to touch the runes. The inscription reads, 'Give the forge its breath. Give the iron its glow.
     Give the anvil its voice.'
-- topic: 61262
+- topic: 61562
   requires_qbits:
   - 142253
   - 142256
@@ -60,7 +60,7 @@
   show: quest_state
   recruit: 22751
   text: Gladly. I owe you a spell or two. And if we pass a blacksmith on the road, I intend to have a word with him.
-- topic: 61264
+- topic: 61564
   forbids_qbits:
   - 142258
   - 142262
@@ -68,7 +68,7 @@
   - 142258
   show: quest_state
   text: Before I travel with anyone, I ask them to walk my old water route. There are three wells at the Dragon Hunters' Camp here in Garrote Gorge. Take a drink from each, then come back to Sacred Steel. You can leave the buckets here.
-- topic: 61265
+- topic: 61565
   requires_qbits:
   - 142258
   - 142259

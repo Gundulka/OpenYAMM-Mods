@@ -1,7 +1,7 @@
 format: 2
 id: halflings
 name: Halflings! by Gundulka
-version: 1.5.5
+version: 1.5.6
 compatible_from: 1.0.0
 api: '1.1'
 save_schema: 1
@@ -22,11 +22,11 @@ idRanges:
     begin: 22748
     end: 22752
   npc_topics:
-    begin: 61248
-    end: 61265
+    begin: 61548
+    end: 61565
   npc_texts:
-    begin: 61248
-    end: 61250
+    begin: 61548
+    end: 61550
   roster:
     begin: 22748
     end: 22752

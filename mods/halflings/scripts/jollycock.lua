@@ -1,6 +1,6 @@
 -- ForPlayer is a handler action. Run the party-wide check on Join,
 -- then expose the engine's recruit hand-in for the same party.
-local join, confirm, eligible = 61251, 61250, 142248
+local join, confirm, eligible = 61551, 61550, 142248
 -- Topic predicates may run in a fresh Lua state. Keep the approval in
 -- mod storage and recheck when game time or the active party changes.
 local function partyKey()

@@ -30,14 +30,14 @@ local function touch(rune)
     end
 end
 
-RegisterCanShowTopic(61258, working)
-RegisterCanShowTopic(61259, working)
-RegisterCanShowTopic(61260, working)
-RegisterCanShowTopic(61261, working)
-RegisterGlobalEvent(61258, "Rune of Fire", function() touch(2) end)
-RegisterGlobalEvent(61259, "Rune of the Hammer", function() touch(3) end)
-RegisterGlobalEvent(61260, "Rune of Wind", function() touch(1) end)
-RegisterGlobalEvent(61261, "Read the inscription", function()
+RegisterCanShowTopic(61558, working)
+RegisterCanShowTopic(61559, working)
+RegisterCanShowTopic(61560, working)
+RegisterCanShowTopic(61561, working)
+RegisterGlobalEvent(61558, "Rune of Fire", function() touch(2) end)
+RegisterGlobalEvent(61559, "Rune of the Hammer", function() touch(3) end)
+RegisterGlobalEvent(61560, "Rune of Wind", function() touch(1) end)
+RegisterGlobalEvent(61561, "Read the inscription", function()
     local state = "All three runes are dark."
     if progress() == 1 then state = "Wind is lit." end
     if progress() == 2 then state = "Wind and Fire are lit." end

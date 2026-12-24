@@ -1,5 +1,5 @@
 -- Only the final hand-in consumes potions. Check the active party first.
-local offer, deliver = 61255, 61256
+local offer, deliver = 61555, 61556
 local quest, eligible = 142250, 142251
 -- Topic predicates may run in a fresh Lua state. Keep the approval in
 -- mod storage and recheck when game time or the active party changes.
