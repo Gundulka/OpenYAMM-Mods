@@ -1,0 +1,14 @@
+schema_version: 1
+frame_width: 118
+frame_height: 158
+columns: 8
+frames: [halflings_kxpc09-01, halflings_kxpc09-02, halflings_kxpc09-03, halflings_kxpc09-04, halflings_kxpc09-05, halflings_kxpc09-06,
+  halflings_kxpc09-07, halflings_kxpc09-08, halflings_kxpc09-09, halflings_kxpc09-10, halflings_kxpc09-11, halflings_kxpc09-12,
+  halflings_kxpc09-13, halflings_kxpc09-14, halflings_kxpc09-15, halflings_kxpc09-16, halflings_kxpc09-17, halflings_kxpc09-18,
+  halflings_kxpc09-19, halflings_kxpc09-20, halflings_kxpc09-21, halflings_kxpc09-22, halflings_kxpc09-23, halflings_kxpc09-24,
+  halflings_kxpc09-25, halflings_kxpc09-26, halflings_kxpc09-27, halflings_kxpc09-28, halflings_kxpc09-29, halflings_kxpc09-30,
+  halflings_kxpc09-31, halflings_kxpc09-32, halflings_kxpc09-33, halflings_kxpc09-34, halflings_kxpc09-35, halflings_kxpc09-36,
+  halflings_kxpc09-37, halflings_kxpc09-38, halflings_kxpc09-39, halflings_kxpc09-40, halflings_kxpc09-41, halflings_kxpc09-42,
+  halflings_kxpc09-43, halflings_kxpc09-44, halflings_kxpc09-45, halflings_kxpc09-46, halflings_kxpc09-47, halflings_kxpc09-48,
+  halflings_kxpc09-49, halflings_kxpc09-50, halflings_kxpc09-51, halflings_kxpc09-52, halflings_kxpc09-53, halflings_kxpc09-54,
+  halflings_kxpc09-55, halflings_kxpc09-56]

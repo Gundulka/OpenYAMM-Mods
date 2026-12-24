@@ -1,0 +1,69 @@
+id: mods.jollycock
+title: Jollycock
+world: mm8
+mode: faithful
+mods:
+  fixture: ../../mods
+  enabled:
+  - halflings
+steps:
+- new_game_flow:
+    start_map: out02.odm
+- setup_shortcut:
+    kind: immortal
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- console:
+    line: mods
+    expect_contains: 'halflings 1.5.5: on, content mod'
+- lua_event:
+    source: SetValue(BaseLevel, 9)
+- lua_event:
+    source: evt.EnterHouse(229)
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- select_topic:
+    match_label: Jollycock
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- select_topic:
+    match_label: About yourself
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- select_topic:
+    match_label: Join
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_absent: Welcome aboard
+- play_lua:
+    source: assert(not string.find(party(), "Jollycock"),party())
+- lua_event:
+    source: SetValue(BaseLevel, 10)
+- select_topic:
+    match_label: Join
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: Welcome aboard
+- select_topic:
+    match_label: Welcome aboard
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- play_lua:
+    source: assert(string.find(party(), "Jollycock"),party())
+- assert:
+    member_state:
+      member_index: 1
+      class: Thief

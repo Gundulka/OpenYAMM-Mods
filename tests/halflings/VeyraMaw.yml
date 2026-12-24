@@ -1,0 +1,89 @@
+id: mods.veyra_maw
+title: Veyra
+world: mm8
+mode: faithful
+mods:
+  fixture: ../../mods
+  enabled:
+  - halflings
+steps:
+- new_game_flow:
+    start_map: d41.blv
+    ruleset:
+      id: maw
+    party:
+      members:
+      - name: Ariel
+        class: Knight
+        level: 1
+        skills:
+        - name: Sword
+          level: 1
+          mastery: 1
+        equipment: {}
+      - name: Brom
+        class: Cleric
+        level: 1
+        skills:
+        - name: Mace
+          level: 1
+          mastery: 1
+        equipment: {}
+- assert:
+    ruleset:
+      id: maw
+- setup_shortcut:
+    kind: immortal
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- console:
+    line: mods
+    expect_contains: 'halflings 1.5.5: on, content mod'
+- assert:
+    dialog:
+      active: true
+      action_label_present: The Last Echo
+- select_topic:
+    match_label: The Last Echo
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- select_topic:
+    match_label: Rune of Fire
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_absent: Join
+- select_topic:
+    match_label: Rune of Wind
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- select_topic:
+    match_label: Rune of Fire
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- select_topic:
+    match_label: Rune of the Hammer
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- select_topic:
+    match_label: Join
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert:
+    qbit_set:
+    - 142257
+- play_lua:
+    source: assert(string.find(party(), "Veyra"),party())
+- assert:
+    member_state:
+      member_index: 2
+      class: Wizard

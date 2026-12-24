@@ -1,0 +1,106 @@
+id: mods.tansy_maw_solo
+title: Tansy
+world: mm7
+mode: faithful
+mods:
+  fixture: ../../mods
+  enabled:
+  - halflings
+steps:
+- new_game_flow:
+    start_map: 7d24.blv
+    ruleset:
+      id: maw
+- assert:
+    ruleset:
+      id: maw
+- setup_shortcut:
+    kind: immortal
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- console:
+    line: mods
+    expect_contains: 'halflings 1.5.5: on, content mod'
+- lua_event:
+    source: SetValue(BaseLevel, 14)
+- assert:
+    inventory_any_member:
+    - item_id: 222
+      count: 1
+- grant_item:
+    item_id: 222
+    count: 3
+    member_index: 0
+- lua_event:
+    source: evt.EnterHouse(321)
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- select_topic:
+    match_label: Tansy
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- select_topic:
+    match_label: Five for the Night Shift
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- select_topic:
+    match_label: Offer potions
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_absent: Give 5 potions and recruit
+- lua_event:
+    source: SetValue(BaseLevel, 15)
+- select_topic:
+    match_label: Offer potions
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_absent: Give 5 potions and recruit
+- grant_item:
+    item_id: 222
+    count: 1
+    member_index: 0
+- lua_event:
+    source: SetValue(BaseLevel, 14)
+- select_topic:
+    match_label: Offer potions
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_absent: Give 5 potions and recruit
+- lua_event:
+    source: SetValue(BaseLevel, 15)
+- select_topic:
+    match_label: Offer potions
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- select_topic:
+    match_label: Give 5 potions and recruit
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert:
+    inventory_any_member:
+    - item_id: 222
+      count: 0
+    qbit_set:
+    - 142252
+- assert:
+    dialog:
+      active: true
+      text_contains: Tansy waits at the Adventurer's Inn.

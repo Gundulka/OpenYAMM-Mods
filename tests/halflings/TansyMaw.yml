@@ -1,0 +1,126 @@
+id: mods.tansy_maw
+title: Tansy
+world: mm7
+mode: faithful
+mods:
+  fixture: ../../mods
+  enabled:
+  - halflings
+steps:
+- new_game_flow:
+    start_map: 7d24.blv
+    ruleset:
+      id: maw
+    party:
+      members:
+      - name: Ariel
+        class: Knight
+        level: 1
+        skills:
+        - name: Sword
+          level: 1
+          mastery: 1
+        equipment: {}
+      - name: Brom
+        class: Cleric
+        level: 1
+        skills:
+        - name: Mace
+          level: 1
+          mastery: 1
+        equipment: {}
+- assert:
+    ruleset:
+      id: maw
+- setup_shortcut:
+    kind: immortal
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- console:
+    line: mods
+    expect_contains: 'halflings 1.5.5: on, content mod'
+- lua_event:
+    source: evt.ForPlayer(Players.Member1) SetValue(BaseLevel, 14) evt.ForPlayer(Players.Current)
+- assert:
+    inventory_any_member:
+    - item_id: 222
+      count: 0
+- grant_item:
+    item_id: 222
+    count: 4
+    member_index: 1
+- lua_event:
+    source: evt.EnterHouse(321)
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- select_topic:
+    match_label: Tansy
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- select_topic:
+    match_label: Five for the Night Shift
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- select_topic:
+    match_label: Offer potions
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_absent: Give 5 potions and recruit
+- lua_event:
+    source: evt.ForPlayer(Players.Member1) SetValue(BaseLevel, 15) evt.ForPlayer(Players.Current)
+- select_topic:
+    match_label: Offer potions
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_absent: Give 5 potions and recruit
+- grant_item:
+    item_id: 222
+    count: 1
+    member_index: 1
+- lua_event:
+    source: evt.ForPlayer(Players.Member1) SetValue(BaseLevel, 14) evt.ForPlayer(Players.Current)
+- select_topic:
+    match_label: Offer potions
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_absent: Give 5 potions and recruit
+- lua_event:
+    source: evt.ForPlayer(Players.Member1) SetValue(BaseLevel, 15) evt.ForPlayer(Players.Current)
+- select_topic:
+    match_label: Offer potions
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- select_topic:
+    match_label: Give 5 potions and recruit
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert:
+    inventory_any_member:
+    - item_id: 222
+      count: 0
+    qbit_set:
+    - 142252
+- play_lua:
+    source: assert(string.find(party(), "Tansy"),party())
+- assert:
+    member_state:
+      member_index: 2
+      class: Cleric

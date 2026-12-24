@@ -1,0 +1,125 @@
+id: mods.cholzo_maw
+title: Cholzo
+world: mm7
+mode: faithful
+mods:
+  fixture: ../../mods
+  enabled:
+  - halflings
+steps:
+- new_game_flow:
+    start_map: 7out02.odm
+    ruleset:
+      id: maw
+    party:
+      members:
+      - name: Ariel
+        class: Knight
+        level: 1
+        skills:
+        - name: Sword
+          level: 1
+          mastery: 1
+        equipment: {}
+      - name: Brom
+        class: Cleric
+        level: 1
+        skills:
+        - name: Mace
+          level: 1
+          mastery: 1
+        equipment: {}
+- assert:
+    ruleset:
+      id: maw
+- setup_shortcut:
+    kind: immortal
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- console:
+    line: mods
+    expect_contains: 'halflings 1.5.5: on, content mod'
+- lua_event:
+    source: SetValue(Gold, 999)
+- lua_event:
+    source: evt.EnterHouse(203)
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- select_topic:
+    match_label: Cholzo
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- select_topic:
+    match_label: The chalice
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- select_topic:
+    match_label: Pay bail (1,000 gold)
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert:
+    gold: 999
+    qbit_clear:
+    - 142249
+- assert:
+    dialog:
+      active: true
+      action_label_absent: Join
+- lua_event:
+    source: AddValue(Gold, 1)
+- select_topic:
+    match_label: Pay bail (1,000 gold)
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert:
+    gold: 0
+    qbit_set:
+    - 142249
+- press_action:
+    action: cancel_dialog
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- press_action:
+    action: cancel_dialog
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- save_game:
+    name: test
+- load_game:
+    name: test
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- lua_event:
+    source: evt.EnterHouse(203)
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- select_topic:
+    match_label: Cholzo
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_absent: Pay bail (1,000 gold)
+- select_topic:
+    match_label: Join
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- play_lua:
+    source: assert(string.find(party(), "Cholzo"),party())
+- assert:
+    member_state:
+      member_index: 2
+      class: Thief

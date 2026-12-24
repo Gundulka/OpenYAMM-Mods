@@ -1,0 +1,113 @@
+id: mods.kellan
+title: Kellan
+world: mm8
+mode: faithful
+mods:
+  fixture: ../../mods
+  enabled:
+  - halflings
+steps:
+- new_game_flow:
+    start_map: out05.odm
+- setup_shortcut:
+    kind: immortal
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- console:
+    line: mods
+    expect_contains: 'halflings 1.5.5: on, content mod'
+- lua_event:
+    source: evt.EnterHouse(306)
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- select_topic:
+    match_label: Kellan
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- select_topic:
+    match_label: About yourself
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- select_topic:
+    match_label: The Three Wells
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_absent: Join
+- press_action:
+    action: cancel_dialog
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- press_action:
+    action: cancel_dialog
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- execute_event:
+    id: 102
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- execute_event:
+    id: 102
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- execute_event:
+    id: 101
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert:
+    qbit_set:
+    - 142259
+    - 142260
+    qbit_clear:
+    - 142261
+- save_game:
+    name: test
+- load_game:
+    name: test
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- execute_event:
+    id: 103
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert:
+    qbit_set:
+    - 142261
+- lua_event:
+    source: evt.EnterHouse(306)
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- select_topic:
+    match_label: Kellan
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- select_topic:
+    match_label: Join
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert:
+    qbit_set:
+    - 142262
+- play_lua:
+    source: assert(string.find(party(), "Kellan"),party())
+- assert:
+    member_state:
+      member_index: 1
+      class: Monk

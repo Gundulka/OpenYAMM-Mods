@@ -1,0 +1,70 @@
+format: 2
+id: halflings
+name: Halflings! by Gundulka
+version: 1.5.5
+compatible_from: 1.0.0
+api: '1.1'
+save_schema: 1
+author: Gundulka
+description: Five playable halflings in the Xeen portrait picker. Recruit Jollycock in Ravenshore, Cholzo in Harmondale, Tansy in Stone City, Veyra in Alvar and Kellan in Garrote Gorge.
+worlds:
+- xeen
+- mm8
+- mm7
+idRanges:
+  characters:
+    begin: 22748
+    end: 22752
+  npc_greetings:
+    begin: 42248
+    end: 42252
+  npcs:
+    begin: 22748
+    end: 22752
+  npc_topics:
+    begin: 61248
+    end: 61265
+  npc_texts:
+    begin: 61248
+    end: 61250
+  roster:
+    begin: 22748
+    end: 22752
+  qbits:
+    begin: 142248
+    end: 142262
+tables:
+- table: quests
+  append: tables/quests.yml
+- table: character_data
+  append: tables/character_data.yml
+- table: npc_greetings
+  append: tables/npc_greetings.yml
+- table: npcs
+  append: tables/npcs.yml
+- table: npcs
+  attach: tables/npc_topic_slots.yml
+- table: npc_texts
+  append: tables/npc_texts.yml
+- table: npc_topics
+  append: tables/npc_topics.yml
+- table: hand_ins
+  append: tables/hand_ins.yml
+- table: roster
+  append: tables/roster.yml
+scripts:
+- scripts/jollycock.lua
+- scripts/cholzo.lua
+- scripts/tansy.lua
+- scripts/veyra.lua
+- file: scripts/veyra_mine.lua
+  map: d41.blv
+- file: scripts/kellan.lua
+  map: out05.odm
+lua_api:
+  version: '1.1'
+  features:
+    npc_dialogue: 1
+    equipment: 1
+    map_timers: 1
+    observers: 3
