@@ -16,7 +16,7 @@ steps:
     present_dialogs: true
 - console:
     line: mods
-    expect_contains: 'halflings 1.7.0: on, content mod'
+    expect_contains: 'halflings 1.8.0: on, content mod'
 - assert:
     dialog:
       active: true
@@ -44,6 +44,10 @@ steps:
 - advance_runtime:
     seconds: 0.4
     present_dialogs: true
+- play_lua:
+    source: |
+      local line = journal_quest(142253)
+      assert(line and string.find(line, "southern alcove", 1, true), tostring(line))
 - assert: {qbit_set: [142253], dialog: {text_contains: "enchanted ring"}}
 - select_topic: {match_label: Return ring and recruit}
 - advance_runtime: {seconds: 0.4, present_dialogs: true}

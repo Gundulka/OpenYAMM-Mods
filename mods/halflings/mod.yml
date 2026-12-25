@@ -1,12 +1,12 @@
 format: 2
 id: halflings
 name: Halflings! by Gundulka
-version: 1.7.0
+version: 1.8.0
 compatible_from: 1.0.0
-api: '1.1'
+api: '1.2'
 save_schema: 1
 author: Gundulka
-description: Five playable halflings in the Xeen portrait picker. Recruit Jollycock in Ravenshore, Cholzo in Harmondale, Tansy in Stone City, Veyra in Alvar and Kellan in Garrote Gorge.
+description: Five playable halflings with their own stories and recruitment quests. Recruit Jollycock in Ravenshore, Cholzo in Harmondale, Tansy in Stone City, Veyra in Alvar and Kellan in Garrote Gorge.
 worlds:
 - xeen
 - mm8

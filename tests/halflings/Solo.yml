@@ -1,5 +1,5 @@
-id: mods.tansy_maw_solo
-title: Tansy
+id: mods.tansy_maw_one_member
+title: Tansy joins a one-member MAW party without a challenge enabled
 world: mm7
 mode: faithful
 mods:
@@ -21,7 +21,7 @@ steps:
     present_dialogs: true
 - console:
     line: mods
-    expect_contains: 'halflings 1.7.0: on, content mod'
+    expect_contains: 'halflings 1.8.0: on, content mod'
 - lua_event:
     source: SetValue(BaseLevel, 14)
 - assert:
@@ -105,4 +105,5 @@ steps:
 - assert:
     dialog:
       active: true
-      text_contains: Tansy waits at the Adventurer's Inn.
+      text_contains: Tansy joined the party.
+- assert: {member_state: {member_index: 1, class: Cleric}}

@@ -16,7 +16,7 @@ steps:
     present_dialogs: true
 - console:
     line: mods
-    expect_contains: 'halflings 1.7.0: on, content mod'
+    expect_contains: 'halflings 1.8.0: on, content mod'
 - lua_event:
     source: SetValue(BaseLevel, 14)
 - assert:
@@ -61,6 +61,10 @@ steps:
 - advance_runtime:
     seconds: 0.4
     present_dialogs: true
+- play_lua:
+    source: |
+      local line = journal_quest(142250)
+      assert(line and string.find(line, "Cure Wounds", 1, true), tostring(line))
 - assert: {dialog: {text_contains: "Troglodytes"}}
 - select_topic:
     match_label: Offer potions

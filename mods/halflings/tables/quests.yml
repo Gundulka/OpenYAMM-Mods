@@ -1,6 +1,30 @@
 - number: 142250
-  text: 'Five for the Night Shift: Bring five red Cure Wounds potions to Tansy at the Temple of Stone for the dwarves wounded by troglodytes beneath Stone City. At least one active party member must be level 15 or higher.'
+  title: Five for the Night Shift
+  text: Bring five red Cure Wounds potions to Tansy at the Temple of Stone for the dwarves wounded by troglodytes beneath Stone City. At least one active party member must be level 15 or higher.
+  given_by: 22750
+  given_in: 7d24.blv
+  turn_in_to: 22750
+  turn_in_map: out11.odm
+  turn_in_x: -2880
+  turn_in_y: 3072
+  links: done q142252; needs i222*5
 - number: 142253
-  text: 'Veyra''s Ring: Find Veyra''s ring in the pouch on a chest in the southern alcove of Alvar''s Dark Dwarf Compound. Leave and re-enter the compound to return it to Veyra.'
+  title: Veyra's Ring
+  text: Find Veyra's ring in the pouch on a chest in the southern alcove of Alvar's Dark Dwarf Compound. Leave and re-enter the compound to return it to Veyra.
+  given_by: 22751
+  given_in: d41.blv
+  turn_in_to: 22751
+  turn_in_map: out03.odm
+  turn_in_x: -8704
+  turn_in_y: 7936
+  links: done q142257; needs i14248
 - number: 142258
-  text: 'The Three Wells: Drink from each of the three wells at the Dragon Hunters'' Camp in Garrote Gorge, then return to Kellan at Sacred Steel.'
+  title: The Three Wells
+  text: Drink from each of the three wells at the Dragon Hunters' Camp in Garrote Gorge, then return to Kellan at Sacred Steel.
+  given_by: 22752
+  given_in: out05.odm
+  turn_in_to: 22752
+  turn_in_map: out05.odm
+  turn_in_x: 6624
+  turn_in_y: -16800
+  links: done q142262; needs q142259 q142260 q142261
