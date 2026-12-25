@@ -1,7 +1,7 @@
 format: 2
 id: halflings
 name: Halflings! by Gundulka
-version: 1.5.6
+version: 1.7.0
 compatible_from: 1.0.0
 api: '1.1'
 save_schema: 1
@@ -12,6 +12,7 @@ worlds:
 - mm8
 - mm7
 idRanges:
+  items: {begin: 14248, end: 14248}
   characters:
     begin: 22748
     end: 22752
@@ -23,17 +24,21 @@ idRanges:
     end: 22752
   npc_topics:
     begin: 61548
-    end: 61565
+    end: 61576
   npc_texts:
     begin: 61548
-    end: 61550
+    end: 61575
   roster:
     begin: 22748
     end: 22752
   qbits:
     begin: 142248
-    end: 142262
+    end: 142263
+maps:
+- {world: mm8, file: d41.blv, kind: overlay, operations: maps/d41.yml}
 tables:
+- table: items
+  append: tables/items.yml
 - table: quests
   append: tables/quests.yml
 - table: character_data

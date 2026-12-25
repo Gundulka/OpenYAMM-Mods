@@ -1,0 +1,7 @@
+# The flat lid of chest 1 (event 82) in room 7 is at z = -1200.
+- id: veyra_pouch
+  add: chest
+  decoration: bag_A
+  at: [-7776, 352, -1200]
+  hint: "Veyra's pouch"
+  items: [14248]

@@ -1,0 +1,10 @@
+- number: 14248
+  picture: ring10
+  name: Veyra's ring
+  unidentified_name: Veyra's ring
+  value: 0
+  equip_stat: Misc
+  skill_group: Misc
+  sprite: 334
+  content_flags: QuestItem|NoRandom|NoShop|NoDrop
+  description: A gold ring set with a tiny scarab. The name Veyra is engraved inside the band.

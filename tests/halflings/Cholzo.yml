@@ -16,7 +16,7 @@ steps:
     present_dialogs: true
 - console:
     line: mods
-    expect_contains: 'halflings 1.5.6: on, content mod'
+    expect_contains: 'halflings 1.7.0: on, content mod'
 - lua_event:
     source: SetValue(Gold, 999)
 - lua_event:
@@ -29,6 +29,24 @@ steps:
 - advance_runtime:
     seconds: 0.4
     present_dialogs: true
+- select_topic:
+    match_label: Eofol
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      text_contains: "things haven't quite worked out as planned."
+- select_topic:
+    match_label: Halflings and Dwarves
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      text_contains: "trouble with the law as it is."
 - select_topic:
     match_label: The chalice
 - advance_runtime:

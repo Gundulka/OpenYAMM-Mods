@@ -39,48 +39,56 @@ steps:
     present_dialogs: true
 - console:
     line: mods
-    expect_contains: 'halflings 1.5.6: on, content mod'
+    expect_contains: 'halflings 1.7.0: on, content mod'
 - assert:
     dialog:
       active: true
-      action_label_present: The Last Echo
+      action_label_present: Veyra's ring
 - select_topic:
-    match_label: The Last Echo
-- advance_runtime:
-    seconds: 0.4
-    present_dialogs: true
-- select_topic:
-    match_label: Rune of Fire
+    match_label: Eofol
 - advance_runtime:
     seconds: 0.4
     present_dialogs: true
 - assert:
     dialog:
       active: true
-      action_label_absent: Join
+      text_contains: "us to Jadame remains a fascinating question."
 - select_topic:
-    match_label: Rune of Wind
-- advance_runtime:
-    seconds: 0.4
-    present_dialogs: true
-- select_topic:
-    match_label: Rune of Fire
-- advance_runtime:
-    seconds: 0.4
-    present_dialogs: true
-- select_topic:
-    match_label: Rune of the Hammer
-- advance_runtime:
-    seconds: 0.4
-    present_dialogs: true
-- select_topic:
-    match_label: Join
+    match_label: Halflings and Dwarves
 - advance_runtime:
     seconds: 0.4
     present_dialogs: true
 - assert:
-    qbit_set:
-    - 142257
+    dialog:
+      active: true
+      text_contains: "that last observation with my colleagues here."
+- select_topic:
+    match_label: Veyra's ring
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert: {qbit_set: [142253], dialog: {text_contains: "enchanted ring"}}
+- select_topic: {match_label: Return ring and recruit}
+- advance_runtime: {seconds: 0.4, present_dialogs: true}
+- assert: {qbit_clear: [142257], dialog: {text_contains: "without my ring"}}
+- select_topic: {match_label: "Where is the ring?"}
+- advance_runtime: {seconds: 0.4, present_dialogs: true}
+- assert: {dialog: {text_contains: "scarab"}}
+- press_action: {action: cancel_dialog}
+- advance_runtime: {seconds: 0.5}
+- play_lua: {source: "loot_chest(62000)"}
+- assert: {inventory_any_member: [{item_id: 14248, count: 1}]}
+- save_game: {name: ring}
+- load_game: {name: ring}
+- advance_runtime: {seconds: 0.5}
+- load_map: {map: out02.odm}
+- advance_runtime: {seconds: 0.5}
+- load_map: {map: d41.blv}
+- advance_runtime: {seconds: 0.6, present_dialogs: true}
+- assert: {inventory_any_member: [{item_id: 14248, count: 1}], dialog: {action_label_absent: Rune of Wind}}
+- select_topic: {match_label: Return ring and recruit}
+- advance_runtime: {seconds: 0.4, present_dialogs: true}
+- assert: {qbit_set: [142257], qbit_clear: [142253], inventory_any_member: [{item_id: 14248, count: 0}]}
 - play_lua:
     source: assert(string.find(party(), "Veyra"),party())
 - assert:

@@ -3,6 +3,7 @@
   text: Right then. Let's see what we can get away with.
   requires_qbits:
   - 142248
+  - 142263
   clear_qbits:
   - 142248
 - topic: 61553
@@ -18,8 +19,7 @@
   set_qbits:
   - 142250
   show: quest_state
-  text: The roof came down on the night shift. Five miners made it out, each swearing the other four needed me more. I've stopped the bleeding, but they'll need a red Cure Wounds potion apiece. Bring me five and I'll join you. I'll need at least
-    one of you at level 15 to lead us through the tunnels.
+  text: Troglodytes have infested the tunnels beneath Stone City. Five dwarves from the night shift came back wounded, each swearing the other four needed me more. I've stopped the bleeding, but they'll need a red Cure Wounds potion apiece. Bring me five and I'll join you, provided one of you is at least level 15.
 - topic: 61556
   requires_qbits:
   - 142250
@@ -37,29 +37,21 @@
   text: Hear that? They're arguing over whose turn it is to buy the ale. This morning they could barely whisper. Let me fetch my mace. I'm coming with you.
   not_ready_text: I need all five red Cure Wounds potions together. Check your packs once more.
 - topic: 61557
-  forbids_qbits:
-  - 142253
-  - 142256
-  - 142257
-  set_qbits:
-  - 142253
+  forbids_qbits: [142253, 142257]
+  set_qbits: [142253]
   show: quest_state
-  text: The dwarves enchanted this forge to repeat a smith's last blow. Nobody thought to tell it when to stop. Both my hands are busy, so you'll have to touch the runes. The inscription reads, 'Give the forge its breath. Give the iron its glow.
-    Give the anvil its voice.'
+  text: I came here to study the dwarves' work. Then they turned on me. They attack anyone who comes through that door now, and I've no idea why. In my hurry to escape I left my enchanted ring in a little pouch on a chest in the southern alcove. My mother gave it to me in Eofol. Bring it back and I'll gladly join you.
 - topic: 61562
-  requires_qbits:
-  - 142253
-  - 142256
-  forbids_qbits:
-  - 142257
-  clear_qbits:
-  - 142253
-  - 142256
-  set_qbits:
-  - 142257
+  requires_qbits: [142253]
+  forbids_qbits: [142257]
+  consume_item: 14248
+  consume_count: 1
+  clear_qbits: [142253, 142254, 142255, 142256]
+  set_qbits: [142257]
   show: quest_state
   recruit: 22751
-  text: Gladly. I owe you a spell or two. And if we pass a blacksmith on the road, I intend to have a word with him.
+  text: There's the little scarab! Mother said it would always find its way back to me. She neglected to mention it would bring friends. Shall we go?
+  not_ready_text: I can't leave without my ring. Look for the little pouch on the chest in the southern alcove.
 - topic: 61564
   forbids_qbits:
   - 142258

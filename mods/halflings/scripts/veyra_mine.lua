@@ -1,6 +1,6 @@
--- Only bound to the Dark Dwarf Compound. Re-enter to resume an unfinished puzzle.
 RegisterMapOnLoadEvent(5251, nil, function()
-    if not evt.HasQuestBit(142257) then
-        evt.SpeakNPC(22751)
-    end
+    if evt.HasQuestBit(142257) then return end
+    -- Replace the saved inscription/Join slot from an unfinished 1.6 puzzle.
+    evt.SetNPCTopic(22751, 2, 61557)
+    evt.SpeakNPC(22751)
 end)

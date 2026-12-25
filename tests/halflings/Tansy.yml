@@ -16,7 +16,7 @@ steps:
     present_dialogs: true
 - console:
     line: mods
-    expect_contains: 'halflings 1.5.6: on, content mod'
+    expect_contains: 'halflings 1.7.0: on, content mod'
 - lua_event:
     source: SetValue(BaseLevel, 14)
 - assert:
@@ -37,11 +37,31 @@ steps:
 - advance_runtime:
     seconds: 0.4
     present_dialogs: true
+- assert: {dialog: {text_contains: "Tiny Tansy"}}
+- select_topic:
+    match_label: Eofol
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      text_contains: "about, and no home to return to."
+- select_topic:
+    match_label: Halflings and Dwarves
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      text_contains: "gentlemen here I said that, will you?"
 - select_topic:
     match_label: Five for the Night Shift
 - advance_runtime:
     seconds: 0.4
     present_dialogs: true
+- assert: {dialog: {text_contains: "Troglodytes"}}
 - select_topic:
     match_label: Offer potions
 - advance_runtime:

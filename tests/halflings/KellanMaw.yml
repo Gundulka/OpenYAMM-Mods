@@ -39,7 +39,7 @@ steps:
     present_dialogs: true
 - console:
     line: mods
-    expect_contains: 'halflings 1.5.6: on, content mod'
+    expect_contains: 'halflings 1.7.0: on, content mod'
 - lua_event:
     source: evt.EnterHouse(306)
 - advance_runtime:
@@ -50,6 +50,24 @@ steps:
 - advance_runtime:
     seconds: 0.4
     present_dialogs: true
+- select_topic:
+    match_label: Eofol
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      text_contains: "my eyes and find myself there again."
+- select_topic:
+    match_label: Halflings and Dwarves
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      text_contains: "when to keep certain truths to oneself."
 - select_topic:
     match_label: About yourself
 - advance_runtime:

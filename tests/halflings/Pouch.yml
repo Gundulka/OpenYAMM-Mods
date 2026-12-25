@@ -1,0 +1,58 @@
+id: mods.pouch
+title: Veyra
+world: mm8
+mode: faithful
+mods:
+  fixture: ../../mods
+  enabled:
+  - halflings
+steps:
+- new_game_flow:
+    start_map: d41.blv
+- setup_shortcut:
+    kind: immortal
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- console:
+    line: mods
+    expect_contains: 'halflings 1.7.0: on, content mod'
+- assert:
+    dialog:
+      active: true
+      action_label_present: Veyra's ring
+- select_topic:
+    match_label: Eofol
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      text_contains: "us to Jadame remains a fascinating question."
+- select_topic:
+    match_label: Halflings and Dwarves
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      text_contains: "that last observation with my colleagues here."
+- select_topic:
+    match_label: Veyra's ring
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert: {qbit_set: [142253], dialog: {text_contains: "enchanted ring"}}
+- select_topic: {match_label: Return ring and recruit}
+- advance_runtime: {seconds: 0.4, present_dialogs: true}
+- assert: {qbit_clear: [142257], dialog: {text_contains: "without my ring"}}
+- select_topic: {match_label: "Where is the ring?"}
+- advance_runtime: {seconds: 0.4, present_dialogs: true}
+- assert: {dialog: {text_contains: "scarab"}}
+- press_action: {action: cancel_dialog}
+- advance_runtime: {seconds: 0.5}
+- press_interact:
+    pose: {map: d41.blv, x: -7776, y: 482, z: -1280, yaw_degrees: 270, pitch_degrees: 0}
+    expect: {kind: event_target, name: "Veyra's pouch"}

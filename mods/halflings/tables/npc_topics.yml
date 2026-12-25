@@ -26,22 +26,13 @@
   title: Give 5 potions and recruit
   text: 0
 - number: 61557
-  title: The Last Echo
+  title: Veyra's ring
   text: 0
 - number: 61558
-  title: Rune of Fire
-  text: 0
-- number: 61559
-  title: Rune of the Hammer
-  text: 0
-- number: 61560
-  title: Rune of Wind
-  text: 0
-- number: 61561
-  title: Read the inscription
+  title: Where is the ring?
   text: 0
 - number: 61562
-  title: Join
+  title: Return ring and recruit
   text: 0
 - number: 61563
   title: About yourself
@@ -51,4 +42,47 @@
   text: 0
 - number: 61565
   title: Join
+  text: 0
+- number: 61566
+  title: Eofol
+  text: 61566
+- number: 61567
+  title: Halflings and Dwarves
+  text: 61567
+- number: 61568
+  title: Eofol
+  text: 61568
+- number: 61569
+  title: Halflings and Dwarves
+  text: 61569
+- number: 61570
+  title: Eofol
+  text: 61570
+- number: 61571
+  title: Halflings and Dwarves
+  text: 61571
+- number: 61572
+  title: Eofol
+  text: 61572
+- number: 61573
+  title: Halflings and Dwarves
+  text: 61573
+- number: 61574
+  title: Eofol
+  text: 61574
+- number: 61575
+  title: Halflings and Dwarves
+  text: 61575
+- number: 61576
+  title: Buy beer and share supplies
+  text: 0
+# Reserved for saves from the former forge quest. No longer attached.
+- number: 61559
+  title: Rune of the Hammer
+  text: 0
+- number: 61560
+  title: Rune of Wind
+  text: 0
+- number: 61561
+  title: Read the inscription
   text: 0

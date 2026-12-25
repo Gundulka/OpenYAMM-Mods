@@ -41,7 +41,7 @@
   speed: 21
   accuracy: 20
   luck: 15
-  dagger_mastery: M
+  dagger_mastery: E
   dagger_level: 7
   stealing_mastery: B
   stealing_level: 4
@@ -86,8 +86,8 @@
   picture: 22750
   voice: 64
   birth_year: 1137
-  experience: 435000
-  level: 30
+  experience: 595000
+  level: 35
   might: 12
   intellect: 35
   personality: 15
@@ -112,7 +112,7 @@
   staff_mastery: E
   staff_level: 5
   item1: 80
-  blurb: Veyra held up a mine roof for three days with a spell she learned to prop open a window. She has strong opinions about dwarven enchantments.
+  blurb: Veyra went to Alvar to study dwarven craftsmanship. She left with a scorch mark on her sleeve and a long list of questions.
   class: Wizard
 - number: 22752
   name: Kellan

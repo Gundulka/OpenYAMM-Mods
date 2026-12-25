@@ -1,0 +1,112 @@
+id: mods.jollycock_payment
+title: Jollycock
+world: mm8
+mode: faithful
+mods:
+  fixture: ../../mods
+  enabled:
+  - halflings
+steps:
+- new_game_flow:
+    start_map: out02.odm
+- setup_shortcut:
+    kind: immortal
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- console:
+    line: mods
+    expect_contains: 'halflings 1.7.0: on, content mod'
+- lua_event:
+    source: SetValue(BaseLevel, 9)
+- lua_event:
+    source: evt.EnterHouse(229)
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- select_topic:
+    match_label: Jollycock
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- select_topic:
+    match_label: Eofol
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      text_contains: "see those orchards again. Well... almost anything."
+- select_topic:
+    match_label: Halflings and Dwarves
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      text_contains: "have long memories and very heavy hammers."
+- select_topic:
+    match_label: About yourself
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- select_topic:
+    match_label: Join
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_absent: Welcome aboard
+- play_lua:
+    source: assert(not string.find(party(), "Jollycock"),party())
+- lua_event:
+    source: SetValue(BaseLevel, 10)
+- select_topic:
+    match_label: Join
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- assert: {dialog: {text_contains: "two rations"}}
+- lua_event: {source: "SetValue(Gold, 99) SetValue(Food, 2)"}
+- select_topic: {match_label: Buy beer and share supplies}
+- advance_runtime: {seconds: 0.4, present_dialogs: true}
+- assert: {gold: 99, food: 2, qbit_clear: [142263], dialog: {action_label_absent: Welcome aboard}}
+- lua_event: {source: "SetValue(Gold, 100) SetValue(Food, 1)"}
+- select_topic: {match_label: Buy beer and share supplies}
+- advance_runtime: {seconds: 0.4, present_dialogs: true}
+- assert: {gold: 100, food: 1, qbit_clear: [142263], dialog: {action_label_absent: Welcome aboard}}
+- lua_event: {source: "SetValue(Food, 2)"}
+- select_topic: {match_label: Buy beer and share supplies}
+- advance_runtime: {seconds: 0.4, present_dialogs: true}
+- assert: {gold: 0, food: 0, qbit_set: [142263], dialog: {action_label_absent: Buy beer and share supplies}}
+- assert:
+    dialog:
+      active: true
+      action_label_present: Welcome aboard
+- press_action: {action: cancel_dialog}
+- advance_runtime: {seconds: 0.4}
+- press_action: {action: cancel_dialog}
+- advance_runtime: {seconds: 0.4}
+- save_game: {name: paid}
+- load_game: {name: paid}
+- advance_runtime: {seconds: 0.4, present_dialogs: true}
+- lua_event: {source: "evt.EnterHouse(229)"}
+- advance_runtime: {seconds: 0.4, present_dialogs: true}
+- select_topic: {match_label: Jollycock}
+- advance_runtime: {seconds: 0.4, present_dialogs: true}
+- assert: {gold: 0, food: 0, qbit_set: [142263], dialog: {action_label_absent: Buy beer and share supplies}}
+- select_topic:
+    match_label: Welcome aboard
+- advance_runtime:
+    seconds: 0.4
+    present_dialogs: true
+- play_lua:
+    source: assert(string.find(party(), "Jollycock"),party())
+- assert:
+    member_state:
+      member_index: 1
+      class: Thief
