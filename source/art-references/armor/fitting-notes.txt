@@ -1,0 +1,32 @@
+OpenYAMM — 10089 Beldonian Hard Leather
+Approved blue-leather design, waist revision, 23 December 2026.
+
+All 11 PNGs are transparent RGBA, working at 2x.
+The inventory icon is 182 x 206, matching the original game asset.
+Worn art: v1/v1a through v5/v5a. Weapon/empty-hand pair uses identical art on each body because the sleeve geometry clears both positions.
+Runtime asset folder in source repository: assets_dev/worlds/mm9/icons_x2/.
+This ZIP is a raw asset bundle, not an installable mod.
+
+Body      Physical size    Logical X,Y
+T0 v1     260 x 212        30,80
+T1 v2     154 x 228        58,85
+T2 v3     244 x 254        25,108
+T3 v4     258 x 266        23,92
+T4 v5     218 x 230        35,109
+
+Replace only item 10089's row in the applicable complex_item_pictures.txt with the following tab-separated row, after verifying the target build:
+12	10089	Beldonian Hard Leather	Armor	30	80	58	85	25	108	23	92	35	109	0	0
+
+Source: pjasicek/openyamm, assets_dev/worlds/mm9/data_tables/complex_item_pictures.txt and assets_dev/worlds/mm9/icons_x2/mm9_item_10089.png.
+Original source table coordinates differ; use the approved bench coordinates above. Existing inventory footprint and item statistics were not changed.
+The upstream item is classified as short_torso; the approved longer waist corrections are evaluated using the bench Hip length profile. No game table was edited.
+
+Bench: 2x, background OFF, armor slot. Tested 32 portrait variants, both poses (64 checks). All 64 passed inside doll area, feet visible, and Hip length checks. Reference Full Plate overlap and height warnings may appear with this differently shaped leather vest.
+Visual inspection: both poses across five representative bodies, plus selected alternate portraits. All MM9 compatible portraits and four available minotaur and four available troll portraits were visited in both poses. Remaining MM6/7/8 human and dwarf portrait variants were not individually checked.
+Tested portrait names:
+T0: MM8 pc01; MM9 PC01, PC03, PC05, PC07, PC09, PC11, PC19, PC23.
+T1: MM8 pc02; MM9 PC02, PC04, PC06, PC08, PC10, PC12, PC20, PC24.
+T2: MM8 pc21, pc22, Minotaur Lich, Minotaur zombie (condition).
+T3: MM8 pc23, pc24, Lich Troll 1, Zombie Troll 1.
+T4: MM7 Dwarf M 1; MM8 Lich dwarf female; MM9 PC13, PC14, PC15, PC16.
+In-game testing has not been performed.
