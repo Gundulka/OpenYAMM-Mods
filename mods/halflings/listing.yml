@@ -1,13 +1,20 @@
-summary: Five playable halflings with their own stories, animated portraits and recruitment quests.
+summary: Five playable halflings from Eofol, each with a story to tell and a reason to join your party.
 description: |-
-  The five halflings fled Eofol after the Kreegan invasion. They use Dwarf bodies and class choices.
+  Ask Jollycock about the Land of the Giants and he'll tell you about the orchards. Ask Cholzo and he'll remember the doors nobody thought to lock.
 
-  Meet two thieves, a cleric, a wizard and a monk on the road. Pay Cholzo's bail, help Tansy tend the injured or recover Veyra's lost ring in the Dark Dwarf Compound.
+  When the Kreegans invaded Eofol, the artificers who lived in the hills helped most of the halflings escape to Jadame. A few stayed behind in Erathia. You can start your adventure with any of the five or meet them along the way.
+
+  Buy Jollycock a beer in Ravenshore, bail Cholzo out in Harmondale, or help Tiny Tansy tend the wounded in Stone City. In Alvar, Veyra has lost a ring among some very angry dwarves. Over in Garrote Gorge, Kellan has a lesson for you at the three wells.
+
+  Halflings use the Dwarf race and body type in OpenYAMM.
 adds:
-  - Five animated portraits and matching paper dolls
-  - Five recruitable companions with individual dialogue and recruitment conditions
+  - Five animated player portraits, matching paper dolls and a meadow inventory backdrop
+  - Five Classic NPC portraits with individual dialogue about Eofol and the dwarves
+  - Two thieves, a cleric, a wizard and a monk to recruit, with three journal quests
 tags: [npcs, quest]
 preview: listing/preview.png
 gallery:
+  - image: listing/companions.png
+    caption: "Where to meet the five halflings in Jadame and Antagarich."
   - image: listing/features.png
-    caption: "The five companions in their starting outfits, with their recruitment levels and classes."
+    caption: "The five paper dolls against the Eofol meadow, with classes and levels at recruitment."

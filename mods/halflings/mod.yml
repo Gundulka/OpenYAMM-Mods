@@ -1,12 +1,12 @@
 format: 2
 id: halflings
 name: Halflings! by Gundulka
-version: 1.8.0
+version: 1.8.1
 compatible_from: 1.0.0
 api: '1.2'
 save_schema: 1
 author: Gundulka
-description: Five playable halflings with their own stories and recruitment quests. Recruit Jollycock in Ravenshore, Cholzo in Harmondale, Tansy in Stone City, Veyra in Alvar and Kellan in Garrote Gorge.
+description: Five playable halflings from Eofol, each with a story to tell and a reason to join your party.
 worlds:
 - xeen
 - mm8

@@ -16,7 +16,7 @@ steps:
     present_dialogs: true
 - console:
     line: mods
-    expect_contains: 'halflings 1.8.0: on, content mod'
+    expect_contains: 'halflings 1.8.1: on, content mod'
 - assert:
     dialog:
       active: true
