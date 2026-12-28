@@ -15,10 +15,51 @@ footer{padding:26px 0 45px;color:var(--mute);font-size:13px}a{color:var(--gold)}
 @media(max-width:1040px){.labels{font-size:13px}.labels span{overflow-wrap:anywhere}}
 @media(max-width:460px){nav button{font-size:13px}nav span{margin-left:2px;font-size:11px}.tile small{font:11px/14px system-ui;min-height:42px;padding:4px;display:grid;place-items:center}.tile small{min-height:38px}}
 @media(max-width:650px){nav button{padding:9px 1px;font-size:11px}nav span{display:block;margin:3px 0 0}}
+#styles{border:1px solid #536259;border-radius:8px;margin:0 0 28px;background:#112020;overflow:hidden}
+#styles summary{cursor:pointer;display:flex;align-items:center;gap:12px;padding:15px 20px;font:24px Georgia;color:var(--gold);background:linear-gradient(100deg,#233832,#152424)}
+#styles summary::-webkit-details-marker{display:none}
+#styles summary:after{content:'Show +';margin-left:auto;font:13px system-ui}
+#styles[open] summary:after{content:'Hide −'}
+#styles summary:focus-visible{outline-offset:-4px}
+.guideGrid{display:grid;grid-template-columns:1.55fr 1fr}
+.study,.notes{padding:20px;min-width:0}
+.notes{background:#192a28;border-left:1px solid var(--line)}
+#styles p{font-size:14px}
+#subjects{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 18px}
+#subjects button{font-size:13px;padding:6px 11px;border-radius:20px}
+#worlds{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+#worlds button{padding:0 0 9px;min-width:0;overflow:hidden;font:clamp(14px,1.42vw,18px) Georgia}
+#worlds img{display:block;width:100%;margin-bottom:9px;background:radial-gradient(ellipse,#49544c,#1c2929)}
+#worlds button[aria-pressed=true]{border-color:#f6cb86;box-shadow:0 0 0 1px #f6cb86}
+#worlds small,.notes small{display:block;font:11px system-ui;letter-spacing:.1em;margin-top:4px}
+.notes small{color:var(--gold);margin:0 0 6px}
+.notes h2{font-size:25px;margin-bottom:8px}
+#originals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+#originals a{display:flex;gap:9px;align-items:center;text-decoration:none;font-size:13px}
+#originals a:hover{text-decoration:underline}
+#originals img{width:clamp(65px,6.1vw,90px);background:#101b1c;border-radius:4px}
+#originals span{display:block;color:#cad4ce;margin-top:4px;font-size:12px}
+#legend{margin-bottom:12px;max-width:90ch}
+@media(max-width:1050px){.guideGrid{grid-template-columns:1fr}.notes{border:0;border-top:1px solid var(--line)}#worlds button{font-size:17px}#originals img{width:75px}}
+@media(max-width:600px){.study,.notes,#styles summary{padding:13px}#styles summary{font-size:21px}#subjects button{padding:6px 8px;font-size:12px}#worlds{gap:4px}#worlds button{font:clamp(10px,2.85vw,15px) Georgia}#worlds small{letter-spacing:0;font-size:10px}#originals a{flex-direction:column;align-items:start}#originals img{width:88px}.notes h2{font-size:22px}}
+@media(max-width:365px){#worlds{grid-template-columns:repeat(3,1fr)}#worlds button{font-size:14px}}
 </style></head>
 <body id="top"><header><div class="brand"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="currentColor"/><path fill="currentColor" fill-rule="evenodd" d="M20 0L24 16L40 20L24 24L20 40L16 24L0 20L16 16ZM20 15L15 20L20 25L25 20Z"/></svg>MIGHT AND MAGIC &nbsp; / &nbsp; OPENYAMM</div>
-<h1>Portrait Atlas</h1><p>143 characters across five continents · Frame 1</p><p>Select a portrait to compare two styles up close.</p></header>
-<main><div class="tools"><nav aria-label="Character collection"><button aria-pressed="true">All <span>143</span></button><button aria-pressed="false">PC <span>41</span></button><button aria-pressed="false">7PC <span>16</span></button><button aria-pressed="false">MM6 <span>13</span></button><button aria-pressed="false">Xeen <span>24</span></button><button aria-pressed="false">9PC <span>34</span></button><button aria-pressed="false">KXpc <span>15</span></button></nav><input type="search" aria-label="Search by name or ID" placeholder="Search by name or ID"></div>
+<h1>Portrait Atlas</h1><p>143 characters across five continents · Frame 1</p><p>Explore how the same Might and Magic characters look in the portrait styles of Xeen, Enroth, Antagarich, Jadame and Chedian.</p></header>
+<main><details id="styles" open>
+<summary>Portrait style guide</summary>
+<div class="guideGrid">
+<div class="study">
+<p>Follow one face across five worlds. Choose a character, then select a style to see what changes.</p>
+<div id="subjects" role="group" aria-label="Guide character"></div>
+<div id="worlds" role="group" aria-label="Portrait style"></div>
+</div>
+<div class="notes" aria-live="polite" aria-atomic="true">
+<small id="era"></small><h2 id="look"></h2><p id="features"></p>
+<div id="originals" aria-label="Original portraits"></div>
+</div></div></details>
+<p id="legend">Each row starts with the OpenYAMM original and its native upscale, followed by four reinterpretations. Custom KXpc characters have five versions. Select any portrait below to compare two versions up close.</p>
+<div class="tools"><nav aria-label="Character collection"><button aria-pressed="true">All <span>143</span></button><button aria-pressed="false">PC <span>41</span></button><button aria-pressed="false">7PC <span>16</span></button><button aria-pressed="false">MM6 <span>13</span></button><button aria-pressed="false">Xeen <span>24</span></button><button aria-pressed="false">9PC <span>34</span></button><button aria-pressed="false">KXpc <span>15</span></button></nav><input type="search" aria-label="Search by name or ID" placeholder="Search by name or ID"></div>
 <div id="gallery"></div><p id="empty" hidden>No matches. Try another name, ID or collection.</p>
 <footer><a href="#top">Back to top ↑</a>Fan-made portrait study · Original PC portraits from OpenYAMM · Original numbering preserved</footer></main>
 <dialog aria-labelledby="title"><div class="bar"><h2 id="title"></h2><button aria-label="Close" id="close">✕</button></div><div class="pair"><div><img alt=""><select aria-label="Left portrait"></select></div><div><img alt=""><select aria-label="Right portrait"></select></div></div><div class="buttons"><button id="prev">← Previous</button><a id="link">Character link</a><button id="next">Next →</button></div></dialog>
@@ -76,6 +117,41 @@ $('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1);$('#close').oncli
 modal.onkeydown=e=>{if(e.target.tagName!=='SELECT'&&['ArrowLeft','ArrowRight'].includes(e.key))move(e.key==='ArrowLeft'?-1:1)};
 tabs.forEach((b,i)=>b.onclick=()=>{tab=i;tabs.forEach(t=>t.setAttribute('aria-pressed',t===b));render()});
 search.oninput=render;render();
-function jump(){let id=location.hash.slice(1);if(!data.some(r=>r[0]===id))return;if(!document.getElementById(id)){search.value='';tabs[0].click()}document.getElementById(id).scrollIntoView()}
+function jump(){if(location.hash==="#styles"){$("#styles").open=true;$("#styles").scrollIntoView();return}let id=location.hash.slice(1);if(!data.some(r=>r[0]===id))return;if(!document.getElementById(id)){search.value='';tabs[0].click()}document.getElementById(id).scrollIntoView()}
 window.onhashchange=jump;jump();
+const worlds=[
+ ['Xeen','IV–V','A painted silhouette','Follow the outline down from the hood. A beard, cloak or braid often fills the lower corners. Warm shadows under the brow give the face depth, while bright stitches and clasps draw the eye back to the costume.',['xeen03','Gold trim and a full beard'],['xeen19','Braids around a cloak clasp']],
+ ['Enroth','VI','A face in soft light','Look at the eyelids and the corners of the mouth. Small asymmetries and soft, even light give these faces a photographic quality. The crop curves under the chin, leaving just enough space for earrings or a beard.',['malea','Soft cheek shadows'],['girla','Rounded chin and earrings']],
+ ['Antagarich','VII','Shape through brows and planes','Trace the line from brow to nose to cheek. Dark lids and sharply angled brows stand out against smooth, matte skin. Hair forms sculpted locks, and the close crop lets the eyes and jaw dominate the frame.',['7PC01','Defined lids and stubble'],['7PC13','Heavy brows and carved locks']],
+ ['Jadame','VIII','Anatomy sets the frame','Compare the width of the jaw with the space around the ears. A muzzle, crest or pair of horns can change the whole silhouette. Small, bright reflections separate metal and horn from the broader highlights on skin.',['PC21','Curved horns and a nose ring'],['PC23','Red crest and broad jaw']],
+ ['Chedian','IX','Warm light and cool edges','Compare the two sides of the face. Warm light catches the forehead and cheek while a cool reflection picks out the far temple. Deep shadows under the brow, uneven skin tones and stray strands of hair give the face texture.',['9PC01','Side light on curls and skin'],['9PC09','Brow shadow and temple light']]
+];
+const subjects=['PC01','PC02','xeen03','9PC09','KXpc06'];
+let subject=0,world=0;
+function guideButtons(box,labels,choose){
+ labels.forEach((name,i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>{choose(i);showGuide()};box.append(b)})
+}
+guideButtons($('#subjects'),subjects,i=>subject=i);
+guideButtons($('#worlds'),worlds.map(w=>w[0]),i=>world=i);
+function showGuide(){
+ const row=data.find(r=>r[0]===subjects[subject]),names=labels(row);
+ Array.from($('#subjects').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===subject));
+ Array.from($('#worlds').children).forEach((b,i)=>{
+  const [name,game]=worlds[i],idx=names.findIndex(n=>n===name||n==='Upscaled '+name);
+  b.setAttribute('aria-pressed',i===world);
+  b.innerHTML='<img alt="">'+name+'<small>MM '+game+'</small>';
+  b.firstChild.src=row[2][idx];b.title=row[0]+' · '+names[idx];
+ });
+ const [name,game,title,description,...refs]=worlds[world];
+ $('#era').textContent=name.toUpperCase()+'  ·  MIGHT AND MAGIC '+game;
+ $('#look').textContent=title;$('#features').textContent=description;
+ $('#originals').replaceChildren(...refs.map(([id,note])=>{
+  const a=document.createElement('a');a.href='#'+id;
+  a.innerHTML='<img alt=""><div>Original '+id+' ↓<span>'+note+'</span></div>';
+  a.firstChild.src=data.find(r=>r[0]===id)[2][0];
+  a.onclick=()=>{if(location.hash===a.hash)jump()};
+  return a
+ }));
+}
+showGuide();
 </script></body></html>
