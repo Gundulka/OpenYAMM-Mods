@@ -72,10 +72,10 @@ footer{padding:26px 0 45px;color:var(--mute);font-size:13px}a{color:var(--gold)}
 .rot .vpair button:last-child{background:radial-gradient(ellipse,#39412d,#151911)}
 .rot{background:radial-gradient(ellipse at 30% 0,#343b28,transparent 70%) no-repeat #0d110e;background-size:100% 580px}
 .rot #ancestors a{width:33.33%}
-#lportal,.arcane #kin button,.arcane .vpair button:last-child small{background:#291b37;border-color:#80588f;color:#f1d7ff}
+#lportal,.arcane #kin button,.arcane .vpair .tile:nth-of-type(3) small{background:#291b37;border-color:#80588f;color:#f1d7ff}
 .arcane #kin button[aria-pressed=true]{background:#efd7ff;color:#24152b}
-.arcane .vpair,.arcane .vpair button:last-child{border-color:#604369}
-.arcane .vpair button:last-child{background:radial-gradient(ellipse,#483052,#19101f)}
+.arcane .vpair,.arcane .vpair .tile:nth-of-type(3){border-color:#604369}
+.arcane .vpair .tile:nth-of-type(3){background:radial-gradient(ellipse,#483052,#19101f)}
 .arcane{background:radial-gradient(ellipse at 30% 0,#3e2548,transparent 70%) no-repeat #120f16;background-size:100% 580px}
 header a:is(#portal,#zportal,#lportal):hover{border-color:var(--gold)}
 .arcane #gallery{grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr))}
@@ -83,7 +83,7 @@ header a:is(#portal,#zportal,#lportal):hover{border-color:var(--gold)}
 .arcane .vpair h3,.open-frames{grid-column:1/-1}
 .arcane .vpair small{font-size:clamp(13px,3.8vw,16px)}
 .open-frames{background:#281b20;border-color:#694447;color:#ffd9bc;font-size:14px;padding:8px}
-.vpair:has(.open-frames) .tile:nth-of-type(2){background:radial-gradient(ellipse,#55383c,#21171b);border-color:#694447}
+body:not(.arcane) .vpair:has(.open-frames) .tile:nth-of-type(2){background:radial-gradient(ellipse,#55383c,#21171b);border-color:#694447}
 #player{background:#1b1419;border-color:#93565c;width:min(920px,97vw);max-width:97vw;padding:16px}
 #player button,#player select{background:#312129;border-color:#68434b}
 #player button:hover,#player button[aria-pressed=true]{border-color:#ffcd88;color:#ffcd88;background:#563335}
@@ -101,6 +101,9 @@ header a:is(#portal,#zportal,#lportal):hover{border-color:var(--gold)}
 #strip{margin-top:10px;gap:2px}#frameTitle{font-size:20px}
 #player .buttons{gap:4px;font-size:13px}
 }
+.arcane .open-frames{background:#291b37;border-color:#80588f;color:#f1d7ff}
+.arcane #player{background:#201729;border-color:#80588f}
+.arcane #face{background:radial-gradient(ellipse,#483052,#19101f)}
 </style></head>
 <body id="top"><header><div class="brand"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="currentColor"/><path fill="currentColor" fill-rule="evenodd" d="M20 0L24 16L40 20L24 24L20 40L16 24L0 20L16 16ZM20 15L15 20L20 25L25 20Z"/></svg>MIGHT AND MAGIC &nbsp; / &nbsp; OPENYAMM</div>
 <h1>Portrait Atlas</h1><p>151 characters across five continents · Frame 1</p><p>Explore how the same Might and Magic characters look in the portrait styles of Xeen, Enroth, Antagarich, Jadame and Chedian.</p><a id="portal" href="#vampires">Vampires of Jadame · 133 pairs →</a> <a id="zportal" href="#zombies">Zombies · 151 pairs →</a> <a id="lportal" href="#liches">Liches · 151 trios →</a></header>
@@ -163,7 +166,10 @@ function setMode(){
  });
  if(!night)return;
  $('#undead h2').textContent=mode.title;
- $('#undead p').textContent=mode.intro;$('#motionLink').hidden=key!=='vampires';
+ $('#undead p').textContent=mode.intro;const motion=$('#motionLink');
+ motion.hidden=key==='zombies';
+ motion.href=key+'/';
+ motion.textContent=key==='liches'?'Play all 56 alternate lich frames →':'Play all 56 vampire frames →';
  $('#kin').replaceChildren();$('#ancestors').replaceChildren();
  $('#kin').setAttribute('aria-label',key==='vampires'?'Race':'Collection');
  $('#ancestors').setAttribute('aria-label','Original '+mode.form+' portraits');
@@ -189,10 +195,10 @@ function showPairs(q){
  b.innerHTML='<img loading="lazy" decoding="async" width="118" height="158" alt="'+id+' '+name+'"><small>'+labels(row)[i].split(' · ')[0]+'</small>';
  b.firstChild.src=src;b.onclick=()=>{current=row;choice=i===2?[1,2]:[0,1];update();modal.showModal()};el.append(b)
  });
- if(key==='vampires'){
+ if(key==='vampires'||key==='liches'){
   const open=document.createElement('button');
-  open.className='open-frames';open.textContent='▷  View 56 frames';
-  open.setAttribute('aria-label','View 56 frames for '+id);
+  open.className='open-frames';open.textContent=key==='liches'?'▷  Alternate · 56 frames':'▷  View 56 frames';
+  open.setAttribute('aria-label','View 56 frames for '+id+(key==='liches'?' alternate lich':''));
   open.onclick=()=>showFrames(row);el.append(open)
  }
  gallery.append(el)
@@ -285,8 +291,8 @@ frameData.forEach(({label},i)=>{
 function showFrames(row){
  stopClip();activeRow=row;
  const [id,name]=row,im=new Image();sheet=im;
- $('#frameTitle').textContent=id+' '+name;
- $('#fullView').href='vampires/#'+id;
+ $('#frameTitle').textContent=id+' '+name+(key==='liches'?' · Alternate lich':'');
+ $('#fullView').href=key+'/#'+id;
  $('#caption').textContent='Loading…';
  play.disabled=clip.disabled=true;
  player.querySelectorAll('canvas').forEach(c=>c.getContext('2d').clearRect(0,0,118,158));
@@ -298,7 +304,7 @@ function showFrames(row){
   play.disabled=clip.disabled=false;selectFrame(1)
  };
  im.onerror=()=>{if(sheet===im)$('#caption').textContent='Unable to load frames for '+id};
- im.src='vampires/sheets/'+id+'.webp?v=4';
+ im.src=key+'/sheets/'+id+'.webp?v=4';
  if(!player.open)player.showModal()
 }
 clip.onchange=()=>{stopClip();selectFrame(clips[clip.value][0][0])};
