@@ -81,7 +81,7 @@ header a:is(#portal,#zportal,#lportal):hover{border-color:var(--gold)}
 </style></head>
 <body id="top"><header><div class="brand"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="currentColor"/><path fill="currentColor" fill-rule="evenodd" d="M20 0L24 16L40 20L24 24L20 40L16 24L0 20L16 16ZM20 15L15 20L20 25L25 20Z"/></svg>MIGHT AND MAGIC &nbsp; / &nbsp; OPENYAMM</div>
 <h1>Portrait Atlas</h1><p>151 characters across five continents · Frame 1</p><p>Explore how the same Might and Magic characters look in the portrait styles of Xeen, Enroth, Antagarich, Jadame and Chedian.</p><a id="portal" href="#vampires">Vampires of Jadame · 102 pairs →</a> <a id="zportal" href="#zombies">Zombies · 151 pairs →</a> <a id="lportal" href="#liches">Liches · 151 pairs →</a></header>
-<main><div id="undead" hidden><div><h2>Vampires of Jadame</h2><p>Compare 102 living faces with their vampire forms. The four original Jadame vampires (PC13–PC16) inspired the ash-grey skin, deep shadows around red eyes and small ivory fangs. Select a pair to look closer.</p></div><div id="ancestors" aria-label="Original Jadame vampires"></div></div><details id="styles" open>
+<main><div id="undead" hidden><div><h2>Vampires of Jadame</h2><p>Compare 102 living faces with their vampire forms. The four original Jadame vampires (PC13–PC16) inspired the ash-grey skin, deep shadows around red eyes and small ivory fangs. Select a pair to look closer.</p><a id="motionLink" href="vampires/">Play all 56 vampire frames →</a></div><div id="ancestors" aria-label="Original Jadame vampires"></div></div><details id="styles" open>
 <summary>Portrait style guide</summary>
 <div class="guideGrid">
 <div class="study">
@@ -131,7 +131,7 @@ function setMode(){
  });
  if(!night)return;
  $('#undead h2').textContent=mode.title;
- $('#undead p').textContent=mode.intro;
+ $('#undead p').textContent=mode.intro;$('#motionLink').hidden=key!=='vampires';
  $('#kin').replaceChildren();$('#ancestors').replaceChildren();
  $('#kin').setAttribute('aria-label',key==='vampires'?'Race':'Collection');
  $('#ancestors').setAttribute('aria-label','Original '+mode.form+' portraits');
