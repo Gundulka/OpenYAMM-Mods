@@ -23,7 +23,7 @@ function busy(value,message){
 }
 im.onload=()=>{paint($('canvas'),1);keys.forEach((b,i)=>paint(b.firstChild,i+1));draw(n);busy(false,'')}
 im.onerror=()=>busy(true,'Could not load '+who.value+'. Select another character or reload to retry.')
-function load(){stop();busy(true,'Loading '+who.value+'…');im.src='sheets/'+who.value+'.webp?v=2'}
+function load(){stop();busy(true,'Loading '+who.value+'…');im.src='sheets/'+who.value+'.webp?v=3'}
 who.onchange=()=>{history.replaceState(null,'','#'+who.value);load()}
 function fromHash(){who.value=ids.find(k=>k.toLowerCase()===location.hash.slice(1).toLowerCase())||ids[0];load()}
 window.onhashchange=fromHash
