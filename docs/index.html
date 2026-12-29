@@ -45,7 +45,7 @@ footer{padding:26px 0 45px;color:var(--mute);font-size:13px}a{color:var(--gold)}
 @media(max-width:600px){.study,.notes,#styles summary{padding:13px}#styles summary{font-size:21px}#subjects button{padding:6px 8px;font-size:12px}#worlds{gap:4px}#worlds button{font:clamp(10px,2.85vw,15px) Georgia}#worlds small{letter-spacing:0;font-size:10px}#originals a{flex-direction:column;align-items:start}#originals img{width:88px}.notes h2{font-size:22px}}
 @media(max-width:365px){#worlds{grid-template-columns:repeat(3,1fr)}#worlds button{font-size:14px}}
 [hidden]{display:none!important}
-#portal,#zportal,#lportal,#formsLink{display:inline-block;margin-top:16px;text-decoration:none;padding:10px 16px;border:1px solid #995757;background:#31191c;color:#ffd2bd;border-radius:4px;font:18px Georgia}
+#portal,#zportal,#lportal,#formsLink,#dollsLink{display:inline-block;margin-top:16px;text-decoration:none;padding:10px 16px;border:1px solid #995757;background:#31191c;color:#ffd2bd;border-radius:4px;font:18px Georgia}
 #portal:hover,#zportal:hover{border-color:var(--gold)}
 .night{background:radial-gradient(ellipse at 30% 0,#452125,transparent 70%) no-repeat #120f11;background-size:100% 580px}
 .night header{padding:18px 0}.night header p,.night header h1,.night #styles,.night #legend,.night nav{display:none}
@@ -77,8 +77,8 @@ footer{padding:26px 0 45px;color:var(--mute);font-size:13px}a{color:var(--gold)}
 .arcane .vpair,.arcane .vpair .tile:nth-of-type(3){border-color:#604369}
 .arcane .vpair .tile:nth-of-type(3){background:radial-gradient(ellipse,#483052,#19101f)}
 .arcane{background:radial-gradient(ellipse at 30% 0,#3e2548,transparent 70%) no-repeat #120f16;background-size:100% 580px}
-#formsLink{background:#30291d;border-color:#967744;color:#ffe1a3}
-header a:is(#portal,#zportal,#lportal,#formsLink):hover{border-color:var(--gold)}
+#formsLink,#dollsLink{background:#30291d;border-color:#967744;color:#ffe1a3}
+header a:is(#portal,#zportal,#lportal,#formsLink,#dollsLink):hover{border-color:var(--gold)}
 .arcane #gallery{grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr))}
 .arcane .vpair{grid-template-columns:repeat(3,minmax(0,1fr));max-width:440px}
 .arcane .vpair h3,.open-frames{grid-column:1/-1}
@@ -115,7 +115,7 @@ body:not(.arcane):not(.rot) .vpair:has(.open-frames) .tile:nth-of-type(2){backgr
 .arcane #face{background:radial-gradient(ellipse,#483052,#19101f)}
 </style></head>
 <body id="top"><header><div class="brand"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="currentColor"/><path fill="currentColor" fill-rule="evenodd" d="M20 0L24 16L40 20L24 24L20 40L16 24L0 20L16 16ZM20 15L15 20L20 25L25 20Z"/></svg>MIGHT AND MAGIC &nbsp; / &nbsp; OPENYAMM</div>
-<h1>Portrait Atlas</h1><p>151 characters across five continents · Frame 1</p><p>Explore how the same Might and Magic characters look in the portrait styles of Xeen, Enroth, Antagarich, Jadame and Chedian.</p><a id="portal" href="#vampires">Vampires of Jadame · 133 pairs →</a> <a id="zportal" href="#zombies">Zombies · 151 pairs →</a> <a id="lportal" href="#liches">Liches · 151 trios →</a> <a id="formsLink" href="forms/">Compare all five forms →</a></header>
+<h1>Portrait Atlas</h1><p>151 characters across five continents · Frame 1</p><p>Explore how the same Might and Magic characters look in the portrait styles of Xeen, Enroth, Antagarich, Jadame and Chedian.</p><a id="portal" href="#vampires">Vampires of Jadame · 133 pairs →</a> <a id="zportal" href="#zombies">Zombies · 151 pairs →</a> <a id="lportal" href="#liches">Liches · 151 trios →</a> <a id="formsLink" href="forms/">Compare all five forms →</a> <a id="dollsLink" href="paperdolls/">Paperdoll Atlas →</a></header>
 <main><div id="undead" hidden><div><h2>Vampires of Jadame</h2><p>Compare 133 living faces with their vampire forms. The four original Jadame vampires (PC13–PC16) inspired the ash-grey skin, deep shadows around red eyes and small ivory fangs. Select a portrait to compare faces or open the 56 frames to play an expression.</p><a id="regularLink" href="regular-liches/" hidden>Play all 56 regular lich frames →</a> <a id="motionLink" href="vampires/">Play all 56 vampire frames →</a></div><div id="ancestors" aria-label="Original Jadame vampires"></div></div><details id="styles" open>
 <summary>Portrait style guide</summary>
 <div class="guideGrid">
