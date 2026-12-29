@@ -106,13 +106,17 @@ body:not(.arcane):not(.rot) .vpair:has(.open-frames) .tile:nth-of-type(2){backgr
 .rot #player :is(button,select){background:#192215;border-color:#536042}
 .rot #player button:is(:hover,[aria-pressed=true]){background:#39412d;border-color:#ffcd88;color:#ffcd88}
 .rot #face{background:radial-gradient(ellipse,#39412d,#151911)}
+.lich-actions{display:grid;grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.lich-actions .open-frames{grid-column:auto;padding:10px 3px;font-size:13px}
+.arcane .lich-actions .regular{background:#352a1d;color:#ffe1ad;border-color:#947344}
+#regularLink{margin-right:18px}
 .arcane .open-frames{background:#291b37;border-color:#80588f;color:#f1d7ff}
 .arcane #player{background:#201729;border-color:#80588f}
 .arcane #face{background:radial-gradient(ellipse,#483052,#19101f)}
 </style></head>
 <body id="top"><header><div class="brand"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="currentColor"/><path fill="currentColor" fill-rule="evenodd" d="M20 0L24 16L40 20L24 24L20 40L16 24L0 20L16 16ZM20 15L15 20L20 25L25 20Z"/></svg>MIGHT AND MAGIC &nbsp; / &nbsp; OPENYAMM</div>
 <h1>Portrait Atlas</h1><p>151 characters across five continents · Frame 1</p><p>Explore how the same Might and Magic characters look in the portrait styles of Xeen, Enroth, Antagarich, Jadame and Chedian.</p><a id="portal" href="#vampires">Vampires of Jadame · 133 pairs →</a> <a id="zportal" href="#zombies">Zombies · 151 pairs →</a> <a id="lportal" href="#liches">Liches · 151 trios →</a> <a id="formsLink" href="forms/">Compare all five forms →</a></header>
-<main><div id="undead" hidden><div><h2>Vampires of Jadame</h2><p>Compare 133 living faces with their vampire forms. The four original Jadame vampires (PC13–PC16) inspired the ash-grey skin, deep shadows around red eyes and small ivory fangs. Select a portrait to compare faces or open the 56 frames to play an expression.</p><a id="motionLink" href="vampires/">Play all 56 vampire frames →</a></div><div id="ancestors" aria-label="Original Jadame vampires"></div></div><details id="styles" open>
+<main><div id="undead" hidden><div><h2>Vampires of Jadame</h2><p>Compare 133 living faces with their vampire forms. The four original Jadame vampires (PC13–PC16) inspired the ash-grey skin, deep shadows around red eyes and small ivory fangs. Select a portrait to compare faces or open the 56 frames to play an expression.</p><a id="regularLink" href="regular-liches/" hidden>Play all 56 regular lich frames →</a> <a id="motionLink" href="vampires/">Play all 56 vampire frames →</a></div><div id="ancestors" aria-label="Original Jadame vampires"></div></div><details id="styles" open>
 <summary>Portrait style guide</summary>
 <div class="guideGrid">
 <div class="study">
@@ -156,7 +160,7 @@ const galleries={
  rows:pairs(Object.fromEntries(Object.entries(vampires).map(([id,v])=>[id,v[1]]))),refs:['PC13','PC14','PC15','PC16']},
  zombies:{base:'Base',form:'Zombie',title:'Zombies of the Atlas',intro:'Compare all 151 Jadame portraits with their zombie forms. The sunken cheeks, clouded eyes and exposed teeth come from two Antagarich zombies and one from Jadame. Select a reference to see its original frame or a pair to look closer. Choose View 56 frames to play the zombie expressions.',
  rows:pairs(zombies),refs:['PC42','7PC24','7PC25']},
- liches:{base:'Base',form:'Lich',title:'Liches of the Atlas',intro:'Compare each Jadame portrait with its first lich design and the alternate skull. The alternate keeps the original hairstyle in silver white, leaves bald skulls bare and removes facial hair. Select it to compare the two designs up close. OpenYAMM uses the same two faces for Jadame’s liches and Antagarich’s dwarf liches. Look for their glowing eyes and polished bone, then see how the dragon and troll skulls change the silhouette.',
+ liches:{base:'Base',form:'Lich',title:'Liches of the Atlas',intro:'Compare each Jadame portrait with its first lich design and the alternate skull. The alternate keeps the original hairstyle in silver white, leaves bald skulls bare and removes facial hair. Select a portrait to compare designs, or choose Regular or Alternate to play all 56 frames. OpenYAMM uses the same two faces for Jadame’s liches and Antagarich’s dwarf liches. Look for their glowing eyes and polished bone, then see how the dragon and troll skulls change the silhouette.',
  rows:pairs(liches).map(([id,name,imgs])=>[id,name,[...imgs,'portraits/white-liches/'+id+'.png?v=2']]),refs:['PC27','PC28','PC37','PC41']}
 };
 let night=false,key='',mode,race='';
@@ -172,6 +176,7 @@ function setMode(){
  if(!night)return;
  $('#undead h2').textContent=mode.title;
  $('#undead p').textContent=mode.intro;const motion=$('#motionLink');
+ $('#regularLink').hidden=key!=='liches';
  motion.href=key+'/';
  motion.textContent=key==='liches'?'Play all 56 alternate lich frames →':key==='zombies'?'Play all 56 zombie frames →':'Play all 56 vampire frames →';
  $('#kin').replaceChildren();$('#ancestors').replaceChildren();
@@ -199,11 +204,15 @@ function showPairs(q){
  b.innerHTML='<img loading="lazy" decoding="async" width="118" height="158" alt="'+id+' '+name+'"><small>'+labels(row)[i].split(' · ')[0]+'</small>';
  b.firstChild.src=src;b.onclick=()=>{current=row;choice=i===2?[1,2]:[0,1];update();modal.showModal()};el.append(b)
  });
- if(key in galleries){
+ const actions=key==='liches'?document.createElement('div'):el;
+ if(actions!==el){actions.className='lich-actions';el.append(actions)}
+ for(const folder of key==='liches'?['regular-liches','liches']:[key]){
   const open=document.createElement('button');
-  open.className='open-frames';open.textContent=key==='liches'?'▷  Alternate · 56 frames':'▷  View 56 frames';
-  open.setAttribute('aria-label','View 56 frames for '+id+(key==='liches'?' alternate lich':key==='zombies'?' zombie':''));
-  open.onclick=()=>showFrames(row);el.append(open)
+  const label=folder==='regular-liches'?'Regular':folder==='liches'?'Alternate':'';
+  open.className='open-frames'+(folder==='regular-liches'?' regular':'');
+  open.textContent=label?'▷ '+label+' · 56 frames':'▷  View 56 frames';
+  open.setAttribute('aria-label','View 56 frames for '+id+' '+(label?label+' lich':mode.form));
+  open.onclick=()=>showFrames(row,folder);actions.append(open)
  }
  gallery.append(el)
  }
@@ -292,11 +301,13 @@ frameData.forEach(({label},i)=>{
  b.onclick=()=>{stopClip();selectFrame(i+1)};
  thumbs.push(b);$('#strip').append(b)
 });
-function showFrames(row){
+let activeFolder;
+function showFrames(row,folder=key){
+ activeFolder=folder;
  stopClip();activeRow=row;
  const [id,name]=row,im=new Image();sheet=im;
- $('#frameTitle').textContent=id+' '+name+(key==='liches'?' · Alternate lich':key==='zombies'?' · Zombie':'');
- $('#fullView').href=key+'/#'+id;
+ $('#frameTitle').textContent=id+' '+name+(folder==='regular-liches'?' · Regular lich':key==='liches'?' · Alternate lich':key==='zombies'?' · Zombie':'');
+ $('#fullView').href=folder+'/#'+id;
  $('#caption').textContent='Loading…';
  play.disabled=clip.disabled=true;
  player.querySelectorAll('canvas').forEach(c=>c.getContext('2d').clearRect(0,0,118,158));
@@ -308,7 +319,7 @@ function showFrames(row){
   play.disabled=clip.disabled=false;selectFrame(1)
  };
  im.onerror=()=>{if(sheet===im)$('#caption').textContent='Unable to load frames for '+id};
- im.src=key+'/sheets/'+id+'.webp?v=4';
+ im.src=folder+'/sheets/'+id+'.webp?v=4';
  if(!player.open)player.showModal()
 }
 clip.onchange=()=>{stopClip();selectFrame(clips[clip.value][0][0])};
@@ -318,7 +329,7 @@ play.onclick=()=>{
  function tick(){const [n,t]=steps[j++%steps.length];selectFrame(n);clock=setTimeout(tick,t*65)}
  tick()
 };
-function stepFace(d){showFrames(visible[(visible.indexOf(activeRow)+d+visible.length)%visible.length])}
+function stepFace(d){showFrames(visible[(visible.indexOf(activeRow)+d+visible.length)%visible.length],activeFolder)}
 $('#backFace').onclick=()=>stepFace(-1);$('#forwardFace').onclick=()=>stepFace(1);
 $('#dismiss').onclick=()=>player.close();player.onclose=()=>{stopClip();sheet=null};
 
