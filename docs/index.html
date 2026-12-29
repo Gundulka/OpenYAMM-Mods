@@ -65,11 +65,11 @@ footer{padding:26px 0 45px;color:var(--mute);font-size:13px}a{color:var(--gold)}
 .vpair button:last-child{background:radial-gradient(ellipse,#55383c,#21171b);border-color:#694447}
 .vpair button:last-child small{background:#31191c;color:#ffc4b7}
 @media(max-width:720px){#undead{display:block}#ancestors{margin:14px auto 0;max-width:310px}#kin button{padding:7px}#kin{gap:4px}.vpair{margin:auto;width:100%}}
-#zportal,.rot #portal,.rot #kin button,.rot .vpair button:last-child small{background:#242d20;border-color:#637050;color:#dbe5b6}
+#zportal,.rot #portal,.rot #kin button,.rot .vpair .tile:nth-of-type(2) small{background:#242d20;border-color:#637050;color:#dbe5b6}
 .rot #zportal{background:#31191c;border-color:#995757;color:#ffd2bd}
 .rot #kin button[aria-pressed=true]{background:#dbe5b6;color:#242d20}
-.rot .vpair,.rot .vpair button:last-child{border-color:#495439}
-.rot .vpair button:last-child{background:radial-gradient(ellipse,#39412d,#151911)}
+.rot .vpair,.rot .vpair .tile:nth-of-type(2){border-color:#495439}
+.rot .vpair .tile:nth-of-type(2){background:radial-gradient(ellipse,#39412d,#151911)}
 .rot{background:radial-gradient(ellipse at 30% 0,#343b28,transparent 70%) no-repeat #0d110e;background-size:100% 580px}
 .rot #ancestors a{width:33.33%}
 #lportal,.arcane #kin button,.arcane .vpair .tile:nth-of-type(3) small{background:#291b37;border-color:#80588f;color:#f1d7ff}
@@ -84,7 +84,7 @@ header a:is(#portal,#zportal,#lportal,#formsLink):hover{border-color:var(--gold)
 .arcane .vpair h3,.open-frames{grid-column:1/-1}
 .arcane .vpair small{font-size:clamp(13px,3.8vw,16px)}
 .open-frames{background:#281b20;border-color:#694447;color:#ffd9bc;font-size:14px;padding:8px}
-body:not(.arcane) .vpair:has(.open-frames) .tile:nth-of-type(2){background:radial-gradient(ellipse,#55383c,#21171b);border-color:#694447}
+body:not(.arcane):not(.rot) .vpair:has(.open-frames) .tile:nth-of-type(2){background:radial-gradient(ellipse,#55383c,#21171b);border-color:#694447}
 #player{background:#1b1419;border-color:#93565c;width:min(920px,97vw);max-width:97vw;padding:16px}
 #player button,#player select{background:#312129;border-color:#68434b}
 #player button:hover,#player button[aria-pressed=true]{border-color:#ffcd88;color:#ffcd88;background:#563335}
@@ -102,6 +102,10 @@ body:not(.arcane) .vpair:has(.open-frames) .tile:nth-of-type(2){background:radia
 #strip{margin-top:10px;gap:2px}#frameTitle{font-size:20px}
 #player .buttons{gap:4px;font-size:13px}
 }
+.rot .open-frames,.rot #player{background:#242d20;border-color:#637050;color:#dbe5b6}
+.rot #player :is(button,select){background:#192215;border-color:#536042}
+.rot #player button:is(:hover,[aria-pressed=true]){background:#39412d;border-color:#ffcd88;color:#ffcd88}
+.rot #face{background:radial-gradient(ellipse,#39412d,#151911)}
 .arcane .open-frames{background:#291b37;border-color:#80588f;color:#f1d7ff}
 .arcane #player{background:#201729;border-color:#80588f}
 .arcane #face{background:radial-gradient(ellipse,#483052,#19101f)}
@@ -150,7 +154,7 @@ function pairs(images){
 const galleries={
  vampires:{base:'Living',form:'Vampire',title:'Vampires of Jadame',intro:$('#undead p').textContent,
  rows:pairs(Object.fromEntries(Object.entries(vampires).map(([id,v])=>[id,v[1]]))),refs:['PC13','PC14','PC15','PC16']},
- zombies:{base:'Base',form:'Zombie',title:'Zombies of the Atlas',intro:'Compare all 151 Jadame portraits with their zombie forms. The sunken cheeks, clouded eyes and exposed teeth come from two Antagarich zombies and one from Jadame. Select a reference to see its original frame or a pair to look closer.',
+ zombies:{base:'Base',form:'Zombie',title:'Zombies of the Atlas',intro:'Compare all 151 Jadame portraits with their zombie forms. The sunken cheeks, clouded eyes and exposed teeth come from two Antagarich zombies and one from Jadame. Select a reference to see its original frame or a pair to look closer. Choose View 56 frames to play the zombie expressions.',
  rows:pairs(zombies),refs:['PC42','7PC24','7PC25']},
  liches:{base:'Base',form:'Lich',title:'Liches of the Atlas',intro:'Compare each Jadame portrait with its first lich design and the alternate skull. The alternate keeps the original hairstyle in silver white, leaves bald skulls bare and removes facial hair. Select it to compare the two designs up close. OpenYAMM uses the same two faces for Jadame’s liches and Antagarich’s dwarf liches. Look for their glowing eyes and polished bone, then see how the dragon and troll skulls change the silhouette.',
  rows:pairs(liches).map(([id,name,imgs])=>[id,name,[...imgs,'portraits/white-liches/'+id+'.png?v=2']]),refs:['PC27','PC28','PC37','PC41']}
@@ -168,9 +172,8 @@ function setMode(){
  if(!night)return;
  $('#undead h2').textContent=mode.title;
  $('#undead p').textContent=mode.intro;const motion=$('#motionLink');
- motion.hidden=key==='zombies';
  motion.href=key+'/';
- motion.textContent=key==='liches'?'Play all 56 alternate lich frames →':'Play all 56 vampire frames →';
+ motion.textContent=key==='liches'?'Play all 56 alternate lich frames →':key==='zombies'?'Play all 56 zombie frames →':'Play all 56 vampire frames →';
  $('#kin').replaceChildren();$('#ancestors').replaceChildren();
  $('#kin').setAttribute('aria-label',key==='vampires'?'Race':'Collection');
  $('#ancestors').setAttribute('aria-label','Original '+mode.form+' portraits');
@@ -196,10 +199,10 @@ function showPairs(q){
  b.innerHTML='<img loading="lazy" decoding="async" width="118" height="158" alt="'+id+' '+name+'"><small>'+labels(row)[i].split(' · ')[0]+'</small>';
  b.firstChild.src=src;b.onclick=()=>{current=row;choice=i===2?[1,2]:[0,1];update();modal.showModal()};el.append(b)
  });
- if(key==='vampires'||key==='liches'){
+ if(key in galleries){
   const open=document.createElement('button');
   open.className='open-frames';open.textContent=key==='liches'?'▷  Alternate · 56 frames':'▷  View 56 frames';
-  open.setAttribute('aria-label','View 56 frames for '+id+(key==='liches'?' alternate lich':''));
+  open.setAttribute('aria-label','View 56 frames for '+id+(key==='liches'?' alternate lich':key==='zombies'?' zombie':''));
   open.onclick=()=>showFrames(row);el.append(open)
  }
  gallery.append(el)
@@ -292,7 +295,7 @@ frameData.forEach(({label},i)=>{
 function showFrames(row){
  stopClip();activeRow=row;
  const [id,name]=row,im=new Image();sheet=im;
- $('#frameTitle').textContent=id+' '+name+(key==='liches'?' · Alternate lich':'');
+ $('#frameTitle').textContent=id+' '+name+(key==='liches'?' · Alternate lich':key==='zombies'?' · Zombie':'');
  $('#fullView').href=key+'/#'+id;
  $('#caption').textContent='Loading…';
  play.disabled=clip.disabled=true;
