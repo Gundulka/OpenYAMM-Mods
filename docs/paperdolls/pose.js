@@ -12,15 +12,39 @@ function layerImage(a,alt,lazy=false){
  img.alt=alt;img.src='sprites/'+a[0]+'.png';
  return img;
 }
+const pending=new WeakMap();
+const near=new IntersectionObserver(entries=>{
+ for(const {target,isIntersecting} of entries)if(isIntersecting){
+  near.unobserve(target);
+  pending.get(target)?.();
+  pending.delete(target)
+ }
+},{rootMargin:'500px'});
 function assemble(id,i,p,lazy){
- const layers=sprites[id][keys[i]],box=document.createElement('div');
+ const layers=sprites[id][keys[i]],box=document.createElement('canvas');
  box.className='stack';box.setAttribute('role','img');
  box.setAttribute('aria-label',id+' '+forms[i]+' '+poses[p]);
- for(const r of partsFor(p)){
-  const a=layers[r],img=layerImage(a,'',lazy);
-  img.style.cssText='left:'+100*a[1]/350+'%;top:'+100*a[2]/756+'%;width:'+100*a[3]/350+'%;height:'+100*a[4]/756+'%';
-  box.append(img)
+ box.width=350;box.height=756;
+ // Paint in game pixels before scaling the finished surface to avoid subpixel seams.
+ function draw(){
+  const parts=partsFor(p).map(k=>layers[k]);
+  box.ready=Promise.all(parts.map(async a=>{
+   const img=layerImage(a,'');
+   await img.decode();
+   return img
+  })).then(imgs=>{
+   const ctx=box.getContext('2d');
+   imgs.forEach((img,n)=>ctx.drawImage(img,parts[n][1],parts[n][2]));
+   box.dataset.loaded='true';
+   return true
+  }).catch(()=>{
+   box.setAttribute('aria-label','Sprite unavailable. Select the pose again.');
+   const ctx=box.getContext('2d');ctx.fillStyle='#edc886';ctx.font='20px system-ui';
+   ctx.fillText('Could not load pose',70,375);
+   return false
+  })
  }
+ if(lazy){pending.set(box,draw);near.observe(box)}else draw();
  return box
 }
 function showPanel(f,id,i,t){
@@ -41,12 +65,9 @@ function showPanel(f,id,i,t){
   link.href='#';link.removeAttribute('download');
   link.onclick=async e=>{
    e.preventDefault();
-   const imgs=[...box.children],layers=sprites[id][keys[i]];
    try{
-    await Promise.all(imgs.map(img=>img.decode()));
-    const c=document.createElement('canvas');c.width=350;c.height=756;
-    const ctx=c.getContext('2d');
-    partsFor(+p).forEach((key,n)=>ctx.drawImage(imgs[n],layers[key][1],layers[key][2]));
+    if(!await box.ready)throw Error('Missing layer');
+    const c=box;
     const a=document.createElement('a');a.href=c.toDataURL();a.download=id+'-'+forms[i]+'-'+poses[p].replace(' / ','-')+'.png';a.click()
    }catch{desc.textContent='Could not load a sprite. Please retry.'}
   }
